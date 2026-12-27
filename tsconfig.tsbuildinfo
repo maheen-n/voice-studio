@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/main.tsx","./src/components/MalayalamTtsTab.tsx","./src/hooks/useTinyAsr.ts","./src/tinyasr/models.ts","./src/tinyasr/workers.ts"],"version":"5.9.3"}
