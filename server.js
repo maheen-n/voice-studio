@@ -80,7 +80,9 @@ wave, _ = speak_text(model, payload["text"], "Jahnavi", speed=float(payload["spe
 sf.write(payload["out"], wave.numpy(), 24000)
 `;
 
-  const py = spawn('python3', ['-c', pyScript], { stdio: ['pipe', 'pipe', 'pipe'] });
+  const venvPython = path.join(__dirname, '.venv', 'bin', 'python3');
+  const pythonBin = fs.existsSync(venvPython) ? venvPython : 'python3';
+  const py = spawn(pythonBin, ['-c', pyScript], { stdio: ['pipe', 'pipe', 'pipe'] });
   let stderr = '';
   py.stderr.on('data', (d) => { stderr += d.toString(); });
   py.stdin.write(JSON.stringify({ text: text.trim(), speed, pitchShift, out: tmpFile }));
